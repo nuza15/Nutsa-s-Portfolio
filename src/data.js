@@ -18,7 +18,7 @@ export const NAV = [
 ]
 
 export const SOCIALS = [
-  { name: 'GitHub', href: 'https://github.com/EPIKoof' },
+  { name: 'GitHub', href: 'https://github.com/nuza15' },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/nuca-razmadze-ab955536a/' },
   { name: 'Instagram', href: 'https://www.instagram.com/_nuca_oof/' },
   { name: 'Facebook', href: 'https://www.facebook.com/nuca.oof/' },
