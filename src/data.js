@@ -35,7 +35,7 @@ export const PROGRAMMING = [
   { name: 'Python', level: 'Fundamentals', value: 50 },
   { name: 'Kotlin', level: 'Fundamentals', value: 50 },
   { name: 'C#', level: 'Fundamentals', value: 50 },
-  { name: 'JavaScript', level: 'Basics', value: 30 },
+  { name: 'JavaScript', level: 'Advanced', value: 100 },
 ]
 
 export const LANGUAGES = [
