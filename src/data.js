@@ -28,6 +28,7 @@ export const PROGRAMMING = [
   { name: 'HTML', level: 'Advanced', value: 100 },
   { name: 'CSS', level: 'Advanced', value: 100 },
   { name: 'React', level: 'Advanced', value: 100 },
+  { name: 'JavaScript', level: 'Advanced', value: 100 },
   { name: 'C++', level: 'Intermediate', value: 80 },
   { name: 'Java', level: 'Intermediate', value: 80 },
   { name: 'Scratch', level: 'Intermediate', value: 80 },
@@ -35,7 +36,6 @@ export const PROGRAMMING = [
   { name: 'Python', level: 'Fundamentals', value: 50 },
   { name: 'Kotlin', level: 'Fundamentals', value: 50 },
   { name: 'C#', level: 'Fundamentals', value: 50 },
-  { name: 'JavaScript', level: 'Advanced', value: 100 },
 ]
 
 export const LANGUAGES = [
