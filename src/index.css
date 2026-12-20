@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* Design tokens from the Nov 2026 redesign */
+@theme {
+  --color-ivory: #f6f1eb;
+  --color-paper: #fffdf9;
+  --color-ink: #2a2325;
+  --color-muted: #6f6266;
+  --color-line: #e5dad1;
+  --color-rose: #a65d68;
+  --color-rose-deep: #7e3f4a;
+  --color-rose-soft: #efdfdf;
+  --color-placeholder: #b3a7a9;
+
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgba(42, 35, 37, .04), 0 12px 40px -12px rgba(126, 63, 74, .18);
+  --shadow-lift: 0 2px 4px rgba(42, 35, 37, .05), 0 28px 60px -18px rgba(126, 63, 74, .32);
+  --shadow-portrait: 0 30px 60px -20px rgba(42, 35, 37, .35);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: clip; }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  h1, h2, h3 {
+    @apply font-serif font-medium;
+    line-height: 1.08;
+    letter-spacing: -.01em;
+  }
+  h1 em, h2 em, h3 em { @apply italic text-rose; }
+  ::selection { background: var(--color-rose); color: #fff; }
+
+  /* Hide the system cursor only where the custom one is running */
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+
+  @media (max-width: 720px) { body { font-size: 16px; } }
+}
+
+@layer components {
+  .eyebrow {
+    @apply mb-5 inline-flex items-center gap-3 text-xs font-medium uppercase text-rose;
+    letter-spacing: .22em;
+  }
+  .eyebrow::before { content: ""; @apply h-px w-8 bg-current; }
+
+  .card {
+    @apply rounded-[18px] border border-line bg-paper shadow-soft p-7 sm:p-11;
+  }
+
+  .btn {
+    @apply relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-ink bg-ink px-7 py-[17px] text-sm font-medium uppercase leading-none text-ivory;
+    letter-spacing: .08em;
+  }
+  /* rose wash that sweeps in from the left on hover */
+  .btn::before {
+    content: "";
+    @apply absolute inset-0 -z-0 origin-left scale-x-0 bg-rose transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)];
+  }
+  .btn:hover::before { @apply scale-x-100; }
+  .btn:hover { @apply border-rose; }
+  .btn > * { @apply relative z-10; }
+  .btn svg { @apply size-4 transition-transform duration-300; }
+  .btn:hover svg:last-child { @apply translate-x-1; }
+
+  .btn-ghost { @apply bg-transparent text-ink; }
+  .btn-ghost::before { @apply bg-rose-soft; }
+  .btn-ghost:hover { @apply text-rose-deep; }
+}
+
+/* Background photo under the ivory veil (kept from the redesign) */
+.veil {
+  background: linear-gradient(90deg, rgba(246,241,235,.93) 0%, rgba(246,241,235,.80) 45%, rgba(246,241,235,.45) 100%);
+}
+@media (max-width: 720px) {
+  .veil { background: rgba(246,241,235,.84); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
