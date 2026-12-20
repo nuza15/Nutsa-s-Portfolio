@@ -1,98 +1,107 @@
 @import "tailwindcss";
 
-/* Design tokens from the Nov 2026 redesign */
+/* ---------------------------------------------------------------
+   Design tokens. Change colours and fonts here.
+   --------------------------------------------------------------- */
 @theme {
-  --color-ivory: #f6f1eb;
-  --color-paper: #fffdf9;
-  --color-ink: #2a2325;
-  --color-muted: #6f6266;
-  --color-line: #e5dad1;
-  --color-rose: #a65d68;
-  --color-rose-deep: #7e3f4a;
-  --color-rose-soft: #efdfdf;
-  --color-placeholder: #b3a7a9;
+  --color-night: #0d120f;      /* page background, dark pine */
+  --color-night-2: #121915;    /* alternate band */
+  --color-card: #17201b;       /* cards */
+  --color-ivory: #eff1e9;      /* main text */
+  --color-muted: #9da9a1;      /* secondary text */
+  --color-faint: #67746c;      /* tertiary text */
+  --color-line: color-mix(in srgb, var(--color-ivory) 10%, transparent);
+  --color-rose: #eeb0a6;       /* coral rose accent (readable on dark) */
+  --color-rose-brand: #b4665c; /* deeper rose, for fills */
+  --color-wine: #23382c;       /* deep green glow */
 
-  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
-  --font-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgba(42, 35, 37, .04), 0 12px 40px -12px rgba(126, 63, 74, .18);
-  --shadow-lift: 0 2px 4px rgba(42, 35, 37, .05), 0 28px 60px -18px rgba(126, 63, 74, .32);
-  --shadow-portrait: 0 30px 60px -20px rgba(42, 35, 37, .35);
-
-  --animate-marquee: marquee 38s linear infinite;
-  --animate-spin-slow: spin 40s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-rev: marquee 46s linear infinite reverse;
+  --animate-spin-slow: spin 18s linear infinite;
 
   @keyframes marquee {
     to { transform: translateX(-50%); }
   }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { background: var(--color-night); }
   html, body { overflow-x: clip; }
   body {
-    @apply bg-ivory font-sans text-ink antialiased;
-    font-size: 17px;
-    line-height: 1.7;
+    @apply font-sans text-ivory antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+    font-weight: 350;
   }
-  h1, h2, h3 {
-    @apply font-serif font-medium;
-    line-height: 1.08;
-    letter-spacing: -.01em;
-  }
-  h1 em, h2 em, h3 em { @apply italic text-rose; }
-  ::selection { background: var(--color-rose); color: #fff; }
+  h1, h2, h3 { @apply font-display font-normal; line-height: 1; letter-spacing: -.02em; }
+  ::selection { background: var(--color-rose); color: var(--color-night); }
+  :focus-visible { outline: 2px solid var(--color-rose); outline-offset: 3px; border-radius: 6px; }
 
-  /* Hide the system cursor only where the custom one is running */
+  /* Hide the system cursor only where the custom one runs */
   html.has-cursor, html.has-cursor * { cursor: none !important; }
-
-  @media (max-width: 720px) { body { font-size: 16px; } }
 }
 
 @layer components {
-  .eyebrow {
-    @apply mb-5 inline-flex items-center gap-3 text-xs font-medium uppercase text-rose;
-    letter-spacing: .22em;
+  .label {
+    @apply inline-flex items-center gap-2.5 text-[12px] font-medium uppercase text-muted;
+    letter-spacing: .18em;
   }
-  .eyebrow::before { content: ""; @apply h-px w-8 bg-current; }
-
-  .card {
-    @apply rounded-[18px] border border-line bg-paper shadow-soft p-7 sm:p-11;
+  .label-dot::before {
+    content: ""; @apply size-1.5 rounded-full bg-rose;
   }
 
   .btn {
-    @apply relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-ink bg-ink px-7 py-[17px] text-sm font-medium uppercase leading-none text-ivory;
-    letter-spacing: .08em;
+    @apply relative inline-flex h-12 items-center gap-2.5 overflow-hidden rounded-full px-6 text-[14px] font-medium transition-colors duration-300;
   }
-  /* rose wash that sweeps in from the left on hover */
-  .btn::before {
-    content: "";
-    @apply absolute inset-0 -z-0 origin-left scale-x-0 bg-rose transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)];
-  }
-  .btn:hover::before { @apply scale-x-100; }
-  .btn:hover { @apply border-rose; }
   .btn > * { @apply relative z-10; }
   .btn svg { @apply size-4 transition-transform duration-300; }
-  .btn:hover svg:last-child { @apply translate-x-1; }
+  .btn:hover svg:last-child { @apply translate-x-0.5; }
 
-  .btn-ghost { @apply bg-transparent text-ink; }
-  .btn-ghost::before { @apply bg-rose-soft; }
-  .btn-ghost:hover { @apply text-rose-deep; }
+  .btn-primary { @apply bg-ivory text-night; }
+  .btn-primary::before {
+    content: ""; @apply absolute inset-0 translate-y-full rounded-full bg-rose transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)];
+  }
+  .btn-primary:hover::before { @apply translate-y-0; }
+
+  .btn-ghost { @apply border border-line text-ivory hover:border-ivory/40 hover:bg-ivory/5; }
+
+  .section { @apply relative mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
 }
 
-/* Background photo under the ivory veil (kept from the redesign) */
-.veil {
-  background: linear-gradient(90deg, rgba(246,241,235,.93) 0%, rgba(246,241,235,.80) 45%, rgba(246,241,235,.45) 100%);
+/* ---------------------------------------------------------------
+   Colour palettes. The site uses "forest" (the @theme values above)
+   unless <html> has data-palette set to one of the others.
+   --------------------------------------------------------------- */
+:root[data-palette="plum"] {
+  --color-night: #140c17; --color-night-2: #1a1120; --color-card: #201626;
+  --color-ivory: #f4ecf5; --color-muted: #ab9caf; --color-faint: #76677b;
+  --color-rose: #dcaee6; --color-rose-brand: #8f509c; --color-wine: #3e1c48;
 }
-@media (max-width: 720px) {
-  .veil { background: rgba(246,241,235,.84); }
+:root[data-palette="champagne"] {
+  --color-night: #0b0f17; --color-night-2: #10151f; --color-card: #141a26;
+  --color-ivory: #f2ede3; --color-muted: #9ba1ae; --color-faint: #646b79;
+  --color-rose: #e8c99d; --color-rose-brand: #a98450; --color-wine: #2b2843;
+}
+:root[data-palette="rose-noir"] {
+  --color-night: #110d0f; --color-night-2: #171215; --color-card: #1b1518;
+  --color-ivory: #f2ebe3; --color-muted: #a3969a; --color-faint: #6e6265;
+  --color-rose: #e3a7b0; --color-rose-brand: #a65d68; --color-wine: #4a222a;
+}
+:root[data-palette="daylight"] {
+  --color-night: #f5efe8; --color-night-2: #ede5db; --color-card: #fcf9f5;
+  --color-ivory: #241c1f; --color-muted: #6d6064; --color-faint: #9b8e91;
+  --color-rose: #a65d68; --color-rose-brand: #a65d68; --color-wine: #ecc8ce;
+}
+html { transition: background-color .6s ease; }
+
+/* film grain over everything, very faint */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
