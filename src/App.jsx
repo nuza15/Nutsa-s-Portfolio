@@ -1,46 +1,67 @@
-import { useCallback, useEffect, useState } from 'react'
-import { AnimatePresence, MotionConfig } from 'framer-motion'
-import Loader from './components/Loader'
-import Nav from './components/Nav'
+import { useEffect } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import Background from './components/Background'
 import Cursor from './components/Cursor'
-import ScrollProgress from './components/ScrollProgress'
-import Marquee from './components/Marquee'
+import Header from './components/Header'
 import Footer from './components/Footer'
-import Backdrop from './components/Backdrop'
-import PalettePicker from './components/PalettePicker'
-import { SHOW_PALETTE_PICKER } from './data'
-import { startSmoothScroll } from './components/Smooth'
-import Hero from './sections/Hero'
-import About from './sections/About'
-import Skills from './sections/Skills'
-import Experience from './sections/Experience'
-import Contact from './sections/Contact'
+import ScrollProgress from './components/ScrollProgress'
+import { ease } from './components/Motion'
+import Home from './pages/Home'
+import About from './pages/About'
+import Skills from './pages/Skills'
+import Experience from './pages/Experience'
+import Contact from './pages/Contact'
+
+const TITLES = {
+  '/': 'Nutsa Razmadze — Portfolio',
+  '/about': 'About — Nutsa Razmadze',
+  '/skills': 'Skills — Nutsa Razmadze',
+  '/experience': 'Experience — Nutsa Razmadze',
+  '/contact': 'Contact — Nutsa Razmadze',
+}
+
+function Page({ children }) {
+  return (
+    <motion.main
+      className="flex-1 pb-24 pt-8 sm:pt-10"
+      initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }}
+      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      exit={{ opacity: 0, y: -16, filter: 'blur(6px)' }}
+      transition={{ duration: 0.55, ease }}
+    >
+      <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-8">{children}</div>
+    </motion.main>
+  )
+}
 
 export default function App() {
-  const [loading, setLoading] = useState(true)
-  const done = useCallback(() => setLoading(false), [])
+  const location = useLocation()
 
-  useEffect(() => startSmoothScroll(), [])
+  useEffect(() => {
+    document.title = TITLES[location.pathname] ?? TITLES['/']
+  }, [location.pathname])
 
   return (
-    // reducedMotion="user": visitors who ask their device for less motion get a calm site
+    // reducedMotion="user": visitors who ask their OS for less motion get a calm site
     <MotionConfig reducedMotion="user">
-      <AnimatePresence>{loading && <Loader onDone={done} />}</AnimatePresence>
-      <Backdrop />
-      <Cursor />
+      <Background />
       <ScrollProgress />
-      <Nav ready={!loading} />
-      <main>
-        <Hero ready={!loading} />
-        <Marquee />
-        <About />
-        <Skills />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
-      {SHOW_PALETTE_PICKER && !loading && <PalettePicker />}
-      <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-[250] opacity-[.06] mix-blend-overlay" />
+      <Cursor />
+      <div className="flex min-h-svh flex-col">
+        <Header />
+        <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<Page><Home /></Page>} />
+            <Route path="/about" element={<Page><About /></Page>} />
+            <Route path="/skills" element={<Page><Skills /></Page>} />
+            <Route path="/experience" element={<Page><Experience /></Page>} />
+            <Route path="/contact" element={<Page><Contact /></Page>} />
+            <Route path="*" element={<Page><Home /></Page>} />
+          </Routes>
+        </AnimatePresence>
+        <Footer />
+      </div>
     </MotionConfig>
   )
 }

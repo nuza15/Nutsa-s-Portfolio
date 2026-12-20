@@ -4,17 +4,17 @@ export const asset = (p) => `${base}${p}`
 
 export const CV_URL = asset('cv/CV - Nutsa Razmadze.pdf')
 
-// Messages are delivered by FormSubmit (formsubmit.co).
+// Messages are delivered by FormSubmit (formsubmit.co), same as the static site.
 // The first submission sends a one-time confirmation email to this address.
 // After confirming, you can swap it for the private alias FormSubmit emails you.
 export const FORM_EMAIL = 'nucarazmadze55@gmail.com'
 
-// Sections of the one-page site, in order. `id` is the section's anchor.
 export const NAV = [
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'contact', label: 'Contact' },
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/skills', label: 'Skills' },
+  { to: '/experience', label: 'Experience' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 export const SOCIALS = [
@@ -65,15 +65,4 @@ export const HOBBIES = [
   { label: 'Knitting', emoji: '🧶' },
   { label: 'Video games', emoji: '🎮' },
   { label: 'Spontaneous shopping trips', emoji: '🛍️' },
-]
-
-// Colour palettes (defined in src/index.css). The first one is the default.
-// Set SHOW_PALETTE_PICKER to false to hide the palette button on the live site.
-export const SHOW_PALETTE_PICKER = true
-export const PALETTES = [
-  { id: 'forest', name: 'Forest Rose', note: 'Dark pine and coral rose', swatch: ['#0d120f', '#eeb0a6', '#b4665c', '#eff1e9'] },
-  { id: 'rose-noir', name: 'Rosé Noir', note: 'Warm black and dusty rose', swatch: ['#110d0f', '#e3a7b0', '#a65d68', '#f2ebe3'] },
-  { id: 'plum', name: 'Plum Velvet', note: 'Deep plum and orchid', swatch: ['#140c17', '#dcaee6', '#8f509c', '#f4ecf5'] },
-  { id: 'champagne', name: 'Midnight Champagne', note: 'Ink blue and soft gold', swatch: ['#0b0f17', '#e8c99d', '#a98450', '#f2ede3'] },
-  { id: 'daylight', name: 'Ivory Daylight', note: 'Light ivory with your rose', swatch: ['#f5efe8', '#a65d68', '#ecc8ce', '#241c1f'] },
 ]
