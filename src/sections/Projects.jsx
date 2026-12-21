@@ -97,7 +97,7 @@ export default function Projects() {
                   <h3 className="mt-6 text-4xl sm:text-5xl">{p.title}</h3>
                   <p className="mt-5 text-muted">{p.blurb}</p>
 
-                  <p className="label mt-8">Five apps inside</p>
+                  <p className="label mt-8">{p.apps.length} apps inside</p>
                   <ul className="mt-3 grid gap-1">
                     {p.apps.map((a, i) => (
                       <motion.li

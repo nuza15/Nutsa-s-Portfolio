@@ -61,15 +61,15 @@ export const EXPERIENCE = [
   },
 ]
 
-// The Y2K portfolio, which holds five showcase apps (shop, finance, travel, fitness, kanban).
+// The Y2K portfolio, which holds nine showcase apps.
 export const PROJECTS = [
   {
     title: 'NUTSA OS 2000',
     kind: 'Interactive portfolio',
     href: 'https://nuza15.github.io/My-Projects/',
     blurb:
-      'A maximalist, Y2K desktop you can play with: a boot screen, draggable windows, a chiptune player and holographic trading cards. Inside are five apps, each built for a different field in its own style.',
-    apps: ['Clay & Leaf, plant shop', 'Ledgerly, finance dashboard', 'Wander, trip planner', 'PULSE, workout timer', 'Tidy, kanban board'],
+      'A maximalist, Y2K desktop you can play with: a boot screen, draggable windows, a chiptune player and holographic trading cards. Inside are nine apps, each built for a different field in its own style.',
+    apps: ['Clay & Leaf, plant shop', 'Ledgerly, finance dashboard', 'Wander, trip planner', 'PULSE, workout timer', 'Tidy, kanban board', 'Groove, music player', 'Saffron, recipe site', 'Flipside, memory game', 'Nimbus, weather app'],
     stack: ['React', 'Tailwind CSS', 'Vite', 'Web Audio'],
   },
 ]
