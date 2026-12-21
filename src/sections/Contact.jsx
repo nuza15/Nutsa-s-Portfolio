@@ -61,7 +61,7 @@ export default function Contact() {
 
       <div className="section">
         <div className="mb-14 border-t border-line pt-6">
-          <Reveal className="label" y={10}><span className="text-rose">04</span> Contact</Reveal>
+          <Reveal className="label" y={10}><span className="text-rose">05</span> Contact</Reveal>
         </div>
 
         <div className="grid gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
