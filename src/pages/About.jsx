@@ -1,3 +1,4 @@
+import { HOBBY_ICONS, Paw } from '../components/Icons'
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { AnimatedHeading, Reveal, ease } from '../components/Motion'
@@ -18,7 +19,7 @@ function Snowy() {
       y,
       dx: Math.cos((k / 10) * Math.PI * 2 + Math.random()) * (70 + Math.random() * 60),
       dy: Math.sin((k / 10) * Math.PI * 2 + Math.random()) * (70 + Math.random() * 60) - 40,
-      char: k % 3 === 0 ? '🐾' : '♥',
+      char: k % 3 === 0 ? 'paw' : '♥',
       rot: Math.random() * 60 - 30,
     }))
     setBursts((b) => [...b, ...items])
@@ -58,7 +59,7 @@ function Snowy() {
               animate={{ x: `calc(-50% + ${p.dx}px)`, y: `calc(-50% + ${p.dy}px)`, scale: 1.2, opacity: 0, rotate: p.rot }}
               transition={{ duration: 1.1, ease: 'easeOut' }}
             >
-              {p.char}
+              {p.char === 'paw' ? <Paw className="size-6" /> : p.char}
             </motion.span>
           ))}
         </AnimatePresence>
@@ -71,7 +72,8 @@ function Snowy() {
   )
 }
 
-function Chip({ label, emoji, i }) {
+function Chip({ label, icon, i }) {
+  const I = HOBBY_ICONS[icon]
   return (
     <motion.li
       drag
@@ -87,7 +89,7 @@ function Chip({ label, emoji, i }) {
       data-cursor
     >
       <span className="inline-block transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-125" aria-hidden="true">
-        {emoji}
+        <I className="size-[18px] text-rose" />
       </span>
       {label}
     </motion.li>

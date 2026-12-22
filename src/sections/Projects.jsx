@@ -4,6 +4,9 @@ import { Arrow } from '../components/Icons'
 import { SectionHead } from './About'
 import { PROJECTS } from '../data'
 
+// One colour per app, taken from each app's own palette.
+const APP_DOTS = ['#c4643f', '#34d399', '#4aa8ff', '#ff5a1f', '#2f5bff', '#ff3d81', '#f3b61f', '#ff8fab', '#9fd3ff', '#d7263d', '#e8b04a']
+
 /** A tiny, animated window that previews the Y2K site's look. */
 function Y2KPreview() {
   const stars = [
@@ -15,7 +18,7 @@ function Y2KPreview() {
   return (
     <div
       aria-hidden="true"
-      className="relative min-h-[300px] overflow-hidden bg-[#0b0420] [perspective:600px] sm:min-h-[380px]"
+      className="relative h-full min-h-[300px] overflow-hidden bg-[#0b0420] [perspective:600px] sm:min-h-[380px]"
     >
       {/* vaporwave sun and grid */}
       <div className="absolute left-1/2 top-[18%] size-40 -translate-x-1/2 rounded-full bg-[linear-gradient(#ffe14d,#ff2fb3_70%)] opacity-80 [mask-image:repeating-linear-gradient(#000_0_14px,transparent_14px_18px)] sm:size-52" />
@@ -91,27 +94,30 @@ export default function Projects() {
           {PROJECTS.map((p) => (
             <Reveal key={p.title} y={50}>
               <Spotlight className="group/proj grid overflow-hidden lg:grid-cols-[1.05fr_1fr]">
-                <Y2KPreview />
+                <a href={p.href} target="_blank" rel="noreferrer" aria-label={`Open ${p.title}`} className="block h-full" data-cursor><Y2KPreview /></a>
                 <div className="flex flex-col p-7 sm:p-10">
                   <span className="self-start rounded-full border border-line px-3 py-1 text-xs uppercase tracking-[.14em] text-muted">{p.kind}</span>
                   <h3 className="mt-6 text-4xl sm:text-5xl">{p.title}</h3>
                   <p className="mt-5 text-muted">{p.blurb}</p>
 
                   <p className="label mt-8">{p.apps.length} apps inside</p>
-                  <ul className="mt-3 grid gap-1">
-                    {p.apps.map((a, i) => (
-                      <motion.li
-                        key={a}
-                        className="grid grid-cols-[36px_1fr] gap-2 rounded-2xl px-3 py-2 text-muted transition-colors duration-300 hover:bg-ivory/[.04] hover:text-ivory"
-                        initial={{ opacity: 0, x: 24 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: '-30px' }}
-                        transition={{ duration: 0.7, ease, delay: 0.2 + i * 0.07 }}
-                      >
-                        <span className="font-display text-lg text-rose/70">0{i + 1}</span>
-                        <span>{a}</span>
-                      </motion.li>
-                    ))}
+                  <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
+                    {p.apps.map((a, i) => {
+                      const [name, what] = a.split(', ')
+                      return (
+                        <motion.li
+                          key={a}
+                          className="flex items-center gap-2.5 rounded-xl border border-line px-3 py-2 transition-colors duration-300 hover:border-rose/50 hover:bg-ivory/[.04]"
+                          initial={{ opacity: 0, y: 14 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, margin: '-30px' }}
+                          transition={{ duration: 0.6, ease, delay: 0.15 + i * 0.05 }}
+                        >
+                          <span className="size-2.5 shrink-0 rounded-full" style={{ background: APP_DOTS[i % APP_DOTS.length] }} aria-hidden="true" />
+                          <span className="min-w-0 leading-tight"><span className="block truncate text-[14px] text-ivory">{name}</span><span className="block truncate text-[12px] text-faint">{what}</span></span>
+                        </motion.li>
+                      )
+                    })}
                   </ul>
 
                   <div className="mt-7 flex flex-wrap gap-2">

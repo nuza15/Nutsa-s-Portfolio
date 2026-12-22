@@ -24,3 +24,21 @@ export const SocialIcon = ({ name }) => {
       return null
   }
 }
+
+// Hobby and Snowy icons (used instead of emoji).
+export const Volleyball = (p) => (
+  <svg viewBox="0 0 24 24" {...stroke} aria-hidden="true" {...p}><circle cx="12" cy="12" r="9" /><path d="M12 3c2.5 3 3 7 1.5 10.5M21 12.5c-3.5.8-7.5-.2-10-2.8M4.5 17.5c1.5-3.5 4.8-5.8 8.5-6.3" /></svg>
+)
+export const Yarn = (p) => (
+  <svg viewBox="0 0 24 24" {...stroke} aria-hidden="true" {...p}><circle cx="11" cy="12" r="8" /><path d="M5 8c4 0 9 3 12 8M4 13c3-1 8 1 10 6M9 4.5c3 2 6 6 7 11M18.5 17.5c1.5.5 2.5 1.5 3 3" /></svg>
+)
+export const Gamepad = (p) => (
+  <svg viewBox="0 0 24 24" {...stroke} aria-hidden="true" {...p}><path d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.5 2.5 0 0 1-4.3 1.2L15 15H9l-2 2.2A2.5 2.5 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z" /><path d="M7.5 10.5v3M6 12h3M15.5 11h.01M17.5 13h.01" /></svg>
+)
+export const Bag = (p) => (
+  <svg viewBox="0 0 24 24" {...stroke} aria-hidden="true" {...p}><path d="M5 8h14l-1.2 12H6.2z" /><path d="M9 10V6.5a3 3 0 0 1 6 0V10" /></svg>
+)
+export const Paw = (p) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}><ellipse cx="6" cy="10" rx="2.2" ry="2.8" /><ellipse cx="10" cy="6" rx="2.2" ry="2.8" /><ellipse cx="14.5" cy="6" rx="2.2" ry="2.8" /><ellipse cx="18.5" cy="10" rx="2.2" ry="2.8" /><path d="M12.2 11.5c3 0 5.8 3.6 5.8 6 0 1.8-1.6 2.5-3 2.1-1.1-.3-1.9-.8-2.8-.8s-1.7.5-2.8.8c-1.4.4-3-.3-3-2.1 0-2.4 2.8-6 5.8-6z" /></svg>
+)
+export const HOBBY_ICONS = { volleyball: Volleyball, yarn: Yarn, gamepad: Gamepad, bag: Bag }

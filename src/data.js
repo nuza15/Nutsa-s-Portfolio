@@ -61,24 +61,24 @@ export const EXPERIENCE = [
   },
 ]
 
-// The Y2K portfolio, which holds nine showcase apps.
+// The Y2K portfolio, which holds eleven showcase apps.
 export const PROJECTS = [
   {
     title: 'NUTSA OS 2000',
     kind: 'Interactive portfolio',
     href: 'https://nuza15.github.io/My-Projects/',
     blurb:
-      'A maximalist, Y2K desktop you can play with: a boot screen, draggable windows, a chiptune player and holographic trading cards. Inside are nine apps, each built for a different field in its own style.',
-    apps: ['Clay & Leaf, plant shop', 'Ledgerly, finance dashboard', 'Wander, trip planner', 'PULSE, workout timer', 'Tidy, kanban board', 'Groove, music player', 'Saffron, recipe site', 'Flipside, memory game', 'Nimbus, weather app'],
+      'A maximalist, Y2K desktop you can play with: a boot screen, draggable windows, a chiptune player and holographic trading cards. Inside are eleven apps, each built for a different field in its own style.',
+    apps: ['Clay & Leaf, plant shop', 'Ledgerly, finance dashboard', 'Wander, trip planner', 'PULSE, workout timer', 'Tidy, kanban board', 'Groove, music player', 'Saffron, recipe site', 'Flipside, memory game', 'Nimbus, weather app', 'Anbani, Georgian alphabet', 'Kino, cinema booking'],
     stack: ['React', 'Tailwind CSS', 'Vite', 'Web Audio'],
   },
 ]
 
 export const HOBBIES = [
-  { label: 'Volleyball', emoji: '🏐' },
-  { label: 'Knitting', emoji: '🧶' },
-  { label: 'Video games', emoji: '🎮' },
-  { label: 'Spontaneous shopping trips', emoji: '🛍️' },
+  { label: 'Volleyball', icon: 'volleyball' },
+  { label: 'Knitting', icon: 'yarn' },
+  { label: 'Video games', icon: 'gamepad' },
+  { label: 'Spontaneous shopping trips', icon: 'bag' },
 ]
 
 // Colour palettes (defined in src/index.css). The first one is the default.

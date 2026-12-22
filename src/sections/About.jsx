@@ -1,3 +1,4 @@
+import { HOBBY_ICONS, Paw } from '../components/Icons'
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Reveal, ScrollLitText, SplitWords, Spotlight } from '../components/Motion'
@@ -30,7 +31,7 @@ function SnowyCard() {
       y,
       dx: Math.cos((k / 12) * Math.PI * 2 + Math.random()) * (60 + Math.random() * 70),
       dy: Math.sin((k / 12) * Math.PI * 2 + Math.random()) * (60 + Math.random() * 70) - 50,
-      char: k % 3 === 0 ? '🐾' : '♥',
+      char: k % 3 === 0 ? 'paw' : '♥',
       rot: Math.random() * 60 - 30,
     }))
     setBursts((b) => [...b, ...items])
@@ -73,7 +74,7 @@ function SnowyCard() {
                 animate={{ x: `calc(-50% + ${p.dx}px)`, y: `calc(-50% + ${p.dy}px)`, scale: 1.25, opacity: 0, rotate: p.rot }}
                 transition={{ duration: 1.1, ease: 'easeOut' }}
               >
-                {p.char}
+                {p.char === 'paw' ? <Paw className="size-6" /> : p.char}
               </motion.span>
             ))}
           </AnimatePresence>
@@ -121,7 +122,7 @@ function HobbiesCard() {
             className="flex cursor-grab select-none items-center gap-2 rounded-full border border-line bg-night px-4 py-2 text-[14px] active:cursor-grabbing"
             data-cursor
           >
-            <span aria-hidden="true">{h.emoji}</span>
+            {(() => { const I = HOBBY_ICONS[h.icon]; return <I className="size-4 text-rose" /> })()}
             {h.label}
           </motion.li>
         ))}
