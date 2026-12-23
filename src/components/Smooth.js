@@ -27,3 +27,12 @@ export function lockScroll(locked) {
   }
   document.documentElement.style.overflow = locked ? 'hidden' : ''
 }
+
+/** Jumps without animation, used when switching between the portfolio and the art page. */
+export function jumpTo(id) {
+  const el = !id || id === 'top' ? 0 : document.getElementById(id)
+  if (el === null) return
+  if (lenis) lenis.scrollTo(el, { offset: el === 0 ? 0 : -20, immediate: true, force: true })
+  else if (el === 0) window.scrollTo(0, 0)
+  else el.scrollIntoView()
+}

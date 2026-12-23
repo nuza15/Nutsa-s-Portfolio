@@ -61,14 +61,31 @@ export const EXPERIENCE = [
   },
 ]
 
-// The Y2K portfolio, which holds eleven showcase apps.
+// Projects shown in section 04. `preview` picks the animated thumbnail in sections/Projects.jsx.
+// href starting with # stays on this site (the art page lives at #/art).
 export const PROJECTS = [
   {
+    title: 'Nocturne',
+    kind: 'Generative art · Gothic',
+    href: '#/art',
+    preview: 'nocturne',
+    cta: 'Enter the gallery',
+    listLabel: 'Six living pictures',
+    blurb:
+      'A gothic gallery where every picture is drawn by code as you watch. Light a rose window with your cursor, carry a candle through a cloud of moths, call lightning over a cathedral and seal your name in gold.',
+    apps: ['Rose Window, stained glass you light', 'The Moth Choir, moths and a candle', 'Sleeping Briar, thorns that bloom', 'Storm Glass, wipe the fogged window', 'Marginalia, ink on parchment', 'Sigil, a seal from your name'],
+    dots: ['#c21f3a', '#e3a92b', '#8e1b22', '#6f8fa8', '#c9a14a', '#f3d98b'],
+    stack: ['React', 'Canvas 2D', 'SVG', 'Framer Motion'],
+  },
+  {
     title: 'NUTSA OS 2000',
+    preview: 'y2k',
+    cta: 'Open the site',
     kind: 'Interactive portfolio',
     href: 'https://nuza15.github.io/My-Projects/',
     blurb:
       'A maximalist, Y2K desktop you can play with: a boot screen, draggable windows, a chiptune player and holographic trading cards. Inside are eleven apps, each built for a different field in its own style.',
+    listLabel: 'Eleven apps inside',
     apps: ['Clay & Leaf, plant shop', 'Ledgerly, finance dashboard', 'Wander, trip planner', 'PULSE, workout timer', 'Tidy, kanban board', 'Groove, music player', 'Saffron, recipe site', 'Flipside, memory game', 'Nimbus, weather app', 'Anbani, Georgian alphabet', 'Kino, cinema booking'],
     stack: ['React', 'Tailwind CSS', 'Vite', 'Web Audio'],
   },

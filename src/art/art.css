@@ -1,0 +1,97 @@
+/* Nocturne, the gothic art page. Plain CSS for things Tailwind utilities can't say neatly. */
+
+.nocturne {
+  --bone: #e9e1d3;
+  --gold: #c9a14a;
+  --blood: #8e1b22;
+  --crypt: #0a0708;
+  color: var(--bone);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+}
+.nocturne ::selection { background: var(--blood); color: var(--bone); }
+.gothic { font-family: "Grenze Gotisch", "UnifrakturMaguntia", serif; font-weight: 500; letter-spacing: 0; line-height: .9; }
+.gilt {
+  background: linear-gradient(100deg, #8a6424 0%, #f3d98b 22%, #c9a14a 40%, #fff1c4 50%, #c9a14a 60%, #8a6424 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: gilt 7s ease-in-out infinite alternate;
+}
+@keyframes gilt { from { background-position: 0% center; } to { background-position: 100% center; } }
+
+/* pointed arch: the window every piece hangs in */
+.arch {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M0 130V50C0 22 22 5 50 0C78 5 100 22 100 50V130Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' preserveAspectRatio='none'%3E%3Cpath d='M0 130V50C0 22 22 5 50 0C78 5 100 22 100 50V130Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.arch-frame:fullscreen { background: #000; }
+.arch-frame:fullscreen .frame-orn { display: none; }
+.arch-frame:fullscreen .arch-inner { left: 50%; top: 50%; width: min(94vw, calc(94vh * 100 / 130)); height: auto; aspect-ratio: 100 / 130; transform: translate(-50%, -50%); }
+
+/* faint leaded-glass lattice over the smoke */
+.lattice {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201,161,74,.05) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(-45deg, rgba(201,161,74,.05) 0 1px, transparent 1px 46px);
+  mask-image: radial-gradient(70% 60% at 50% 50%, transparent 30%, #000 100%);
+}
+
+/* bats */
+.bat-fly { animation: bat-fly linear infinite both; }
+@keyframes bat-fly {
+  0% { transform: translate(-10vw, 0) rotate(-6deg); }
+  25% { transform: translate(25vw, -6vh) rotate(4deg); }
+  50% { transform: translate(55vw, 4vh) rotate(-4deg); }
+  75% { transform: translate(80vw, -8vh) rotate(6deg); }
+  100% { transform: translate(115vw, 0) rotate(0); }
+}
+.bat-wings { animation: flap .22s ease-in-out infinite alternate; transform-origin: 50% 40%; }
+@keyframes flap { to { transform: scaleY(.35); } }
+
+/* illuminated first letter */
+.dropcap::first-letter {
+  font-family: "Grenze Gotisch", serif; float: left; font-size: 4.2em; line-height: .8;
+  padding: .06em .12em 0 0; color: #b3242e;
+  text-shadow: 2px 2px 0 rgba(201,161,74,.55);
+}
+
+/* layered, engraved title */
+.engraved { filter: drop-shadow(0 2px 0 #3a2208) drop-shadow(0 8px 16px rgba(0,0,0,.85)) drop-shadow(0 0 28px rgba(201,161,74,.3)); }
+.outline-numeral { -webkit-text-stroke: 1.5px rgba(201,161,74,.22); color: transparent; }
+
+/* candles */
+.candle-flame { transform-origin: 50% 100%; animation: flicker 1.9s ease-in-out infinite alternate; }
+@keyframes flicker {
+  0% { transform: scale(1, 1) skewX(0deg); opacity: .95; }
+  30% { transform: scale(.92, 1.08) skewX(-3deg); }
+  60% { transform: scale(1.05, .94) skewX(2deg); opacity: .8; }
+  100% { transform: scale(.97, 1.04) skewX(-1deg); opacity: 1; }
+}
+
+/* fog that rolls along the floor of the nave */
+.fog {
+  background: radial-gradient(40% 60% at 20% 60%, rgba(180,170,190,.10), transparent 70%),
+              radial-gradient(35% 50% at 70% 50%, rgba(180,170,190,.08), transparent 70%),
+              radial-gradient(30% 50% at 45% 70%, rgba(200,190,200,.07), transparent 70%);
+  filter: blur(8px);
+  animation: fog 26s linear infinite alternate;
+}
+@keyframes fog { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
+
+.mote { animation: mote linear infinite; }
+@keyframes mote { from { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } to { transform: translateY(-60vh); opacity: 0; } }
+
+/* sigil animation */
+.sigil-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s cubic-bezier(.6,.1,.2,1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.sigil-pop { transform-box: fill-box; transform-origin: center; animation: pop .6s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes pop { from { transform: scale(0); opacity: 0; } }
+.sigil-spin { animation: spin 120s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.nocturne-marquee { animation: nmarq 38s linear infinite; }
+@keyframes nmarq { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sigil-draw { stroke-dashoffset: 0; }
+}
