@@ -95,3 +95,21 @@
 @media (prefers-reduced-motion: reduce) {
   .sigil-draw { stroke-dashoffset: 0; }
 }
+
+/* falling petals */
+.petal { animation: petal-fall linear infinite; }
+@keyframes petal-fall { from { transform: translate3d(0, -5vh, 0); } to { transform: translate3d(0, 105vh, 0); } }
+.petal-a > .petal-spin { animation: petal-sway-a 4s ease-in-out infinite alternate; }
+.petal-b > .petal-spin { animation: petal-sway-b 5s ease-in-out infinite alternate; }
+@keyframes petal-sway-a { from { transform: translateX(-30px) rotate(0) rotateX(0); } to { transform: translateX(30px) rotate(200deg) rotateX(70deg); } }
+@keyframes petal-sway-b { from { transform: translateX(25px) rotate(40deg) rotateY(0); } to { transform: translateX(-35px) rotate(-160deg) rotateY(80deg); } }
+
+.ivy-sway { animation: ivy 6s ease-in-out infinite alternate; }
+@keyframes ivy { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+.spider-drop { animation: spider 9s ease-in-out infinite; }
+@keyframes spider { 0%, 100% { transform: translateY(-40px); } 45%, 60% { transform: translateY(20px); } }
+.lantern-swing { transform-origin: 50% 0; animation: swing 5s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.eye-glow { animation: eye 3s ease-in-out infinite; }
+@keyframes eye { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+.nocturne-marquee-rev { animation: nmarq 46s linear infinite reverse; }

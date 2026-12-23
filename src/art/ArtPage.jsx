@@ -12,6 +12,8 @@ import { inkRequiem } from './pieces/inkRequiem'
 import Sigil, { mottoFor } from './pieces/Sigil'
 import ArchFrame, { Bats, TextRing } from './Frame'
 import Atmosphere from './Atmosphere'
+import { Corners, Ivy, LabelFrame, Lantern, Medallion, OrnamentDefs, Petals, SparkTrail, Web } from './Ornaments'
+import Tarot from './Tarot'
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Grenze+Gotisch:wght@400..700&display=swap'
 
@@ -61,8 +63,9 @@ function Placard({ n, title, medium, text, hint, children, right }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 1.1, ease, delay: 0.15 }}
-      className={`relative ${right ? 'lg:order-first lg:text-right' : ''}`}
+      className={`relative rounded-[4px] bg-[linear-gradient(160deg,rgba(18,10,13,.82),rgba(30,10,16,.6))] p-7 shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)] backdrop-blur-[2px] sm:p-10 ${right ? 'lg:order-first lg:text-right' : ''}`}
     >
+      <LabelFrame />
       <p className={`flex items-center gap-4 text-[15px] italic text-[#c9a14a] ${right ? 'lg:justify-end' : ''}`}>
         <span className="gothic text-[30px] not-italic text-[#b3242e]">{n}</span>
         <span aria-hidden="true" className="h-px w-14 bg-gradient-to-r from-[#c9a14a] to-transparent" />
@@ -213,6 +216,14 @@ function Entrance() {
 
       {/* a real, living rose window behind the title */}
       <HeroRose />
+      <Ivy className="left-0 top-0 w-[38vw] max-w-[300px]" />
+      <Ivy className="right-0 top-0 w-[38vw] max-w-[300px]" flip />
+      <Web className="left-0 top-0 w-[30vw] max-w-[170px] opacity-80" />
+      <Web className="right-0 top-0 hidden w-[22vw] max-w-[150px] opacity-70 sm:block" flip />
+      <Lantern className="left-[14%] hidden md:block" len={150} />
+      <Lantern className="right-[14%] hidden md:block" len={110} delay={-2} />
+      <Lantern className="left-[30%] hidden lg:block" len={60} delay={-1} />
+      <Lantern className="right-[30%] hidden lg:block" len={190} delay={-3} />
       <Bats />
 
       {/* candles along the floor */}
@@ -237,7 +248,15 @@ function Entrance() {
           className="text-[13px] uppercase text-[#c9a14a]">
           A gallery by Nutsa Razmadze
         </motion.p>
-        <h1 className="gothic mt-6 text-[clamp(84px,19vw,230px)]" aria-label={title}>
+        <svg aria-hidden="true" viewBox="0 0 600 40" className="mx-auto mt-6 w-[min(86vw,560px)]">
+          <g fill="none" stroke="url(#orn-gold)" strokeLinecap="round">
+            <path d="M10 20H250M350 20H590" strokeWidth="1.2" />
+            <path d="M250 20C262 4 280 4 290 14 282 22 272 16 276 10M350 20C338 4 320 4 310 14 318 22 328 16 324 10M250 20C262 36 280 36 290 26M350 20C338 36 320 36 310 26" strokeWidth="1.4" />
+          </g>
+          <path d="M300 6L307 20 300 34 293 20Z" fill="#b3242e" stroke="url(#orn-gold)" />
+          <circle cx="10" cy="20" r="3" fill="url(#orn-gold)" /><circle cx="590" cy="20" r="3" fill="url(#orn-gold)" />
+        </svg>
+        <h1 className="gothic mt-2 text-[clamp(84px,19vw,230px)]" aria-label={title}>
           {[...title].map((c, i) => (
             <motion.span key={i} aria-hidden="true" className="gilt engraved inline-block"
               initial={{ opacity: 0, y: 60, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -261,16 +280,16 @@ function Entrance() {
   )
 }
 
-function Marquee() {
+function Marquee({ reverse }) {
   const words = ['Ars longa', 'Vita brevis', 'Memento lucis', 'Nocturne', 'Ex umbra in lucem']
   const row = [...words, ...words]
   return (
     <div aria-hidden="true" className="overflow-hidden border-y border-[#c9a14a]/25 py-6">
-      <div className="nocturne-marquee flex w-max">
+      <div className={`${reverse ? 'nocturne-marquee-rev' : 'nocturne-marquee'} flex w-max`}>
         {[0, 1].map((k) => (
           <div key={k} className="flex shrink-0 items-center">
             {row.map((w, i) => (
-              <span key={i} className="gothic flex items-center gap-10 pr-10 text-[44px] text-[#e9e1d3]/80 sm:text-[60px]">
+              <span key={i} className={`gothic flex items-center gap-10 pr-10 text-[44px] sm:text-[60px] ${reverse ? 'text-[#b3242e]' : 'gilt'}`}>
                 {w}<span className="text-[22px] text-[#8e1b22]">✦</span>
               </span>
             ))}
@@ -296,7 +315,11 @@ export default function ArtPage() {
   return (
     <div className="nocturne relative min-h-screen overflow-x-clip">
       <Atmosphere />
-      <nav aria-label="Gallery" className="fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-4 bg-gradient-to-b from-[#0a0708] to-transparent px-4 py-4 font-sans text-[13px] sm:px-8">
+      <OrnamentDefs />
+      <Corners />
+      <Petals />
+      <SparkTrail />
+      <nav aria-label="Gallery" className="fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-4 bg-gradient-to-b from-[#0a0708] to-transparent px-6 py-5 font-sans text-[13px] sm:px-16 sm:py-7">
         <a href="#projects" className="inline-flex items-center gap-2 rounded-full border border-[#c9a14a]/40 bg-[#0a0708]/60 px-4 py-2 text-[#e9e1d3] backdrop-blur transition-colors hover:border-[#c9a14a] hover:text-[#c9a14a]">
           <span aria-hidden="true">←</span> Portfolio
         </a>
@@ -317,9 +340,16 @@ export default function ArtPage() {
 
       <div className="relative">
         <Ornament className="mt-10" />
-        {WORKS.slice(0, 3).map((w, i) => <Work key={w.id} w={w} i={i} />)}
+        {WORKS.slice(0, 3).map((w, i) => (
+          <div key={w.id}>{i > 0 && <Medallion />}<Work w={w} i={i} /></div>
+        ))}
         <Marquee />
-        {WORKS.slice(3).map((w, i) => <Work key={w.id} w={w} i={i + 3} />)}
+        <Tarot />
+        <Marquee reverse />
+        {WORKS.slice(3).map((w, i) => (
+          <div key={w.id}>{i > 0 && <Medallion />}<Work w={w} i={i + 3} /></div>
+        ))}
+        <Medallion />
         <SigilWork />
       </div>
 
